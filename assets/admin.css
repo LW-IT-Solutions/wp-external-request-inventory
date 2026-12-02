@@ -166,8 +166,9 @@
 .erinv-flow-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #8c8f94; }
 .erinv-flow-host.is-no .erinv-flow-dot { background: var(--erinv-bad); }
 .erinv-flow-host.is-yes .erinv-flow-dot { background: var(--erinv-ok); }
-.erinv-flow-host.is-no { border-left: 3px solid var(--erinv-bad); }
-.erinv-flow-name { font-weight: 600; overflow-wrap: anywhere; }
+.erinv-flow-host { border-left-width: 3px; }
+.erinv-flow-host.is-no { border-left-color: var(--erinv-bad); }
+.erinv-flow-name { min-width: 0; max-width: 100%; font-weight: 600; overflow-wrap: break-word; }
 .erinv-flow-service { color: var(--erinv-muted); font-size: 12px; }
 .erinv-flow-line { fill: none; stroke: #a7aaad; stroke-linecap: round; opacity: .55; stroke-dasharray: 1; stroke-dashoffset: 0; animation: erinv-draw .9s cubic-bezier(.2, .7, .2, 1) both; transition: opacity .15s ease; }
 .erinv-flow-line.is-no { stroke: #d63638; }
@@ -235,3 +236,7 @@ mark.erinv-hit { padding: 0 1px; border-radius: 2px; background: #fcf0a8; color:
 	.erinv-table tr.erinv-flash td { animation: none; background: #fcf0a8; }
 	.erinv-flow-host, .erinv-flow-line { transition: none; }
 }
+
+/* 0.3.1: host names break at their dots (see appendHost in admin.js); a time stays on one line. */
+.erinv-table td .erinv-host-name, .erinv-change-host { overflow-wrap: break-word; }
+.erinv-nowrap { white-space: nowrap; }

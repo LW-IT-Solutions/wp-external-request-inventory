@@ -51,6 +51,15 @@
         return node;
     }
 
+    /* Host names break after a dot (<wbr>), never in the middle of a word such as "googletagmanager.co / m". */
+    function appendHost(node, text) {
+        String(text).split('.').forEach((part, i, all) => {
+            node.append(part + (i < all.length - 1 ? '.' : ''));
+            if (i < all.length - 1) node.append(document.createElement('wbr'));
+        });
+        return node;
+    }
+
     function icon(name) {
         const node = el('span', undefined, 'dashicons dashicons-' + name);
         node.setAttribute('aria-hidden', 'true');
@@ -362,7 +371,7 @@
             b.dataset.host = row.host;
             const where = [row.browser ? T.browser : '', row.server ? T.server : ''].filter(Boolean).join(' + ');
             b.setAttribute('aria-label', fmt(T.flowHost, row.host, where, policyWord(row)));
-            b.append(el('span', undefined, 'erinv-flow-dot'), el('span', row.host, 'erinv-flow-name'));
+            b.append(el('span', undefined, 'erinv-flow-dot'), appendHost(el('span', undefined, 'erinv-flow-name'), row.host));
             if (row.service) b.append(el('span', row.service, 'erinv-flow-service'));
             b.addEventListener('click', () => jump(row.host));
             li.append(b);
@@ -433,7 +442,7 @@
             const b = el('button', undefined, 'erinv-change ' + policyClass(row));
             b.type = 'button';
             b.setAttribute('aria-label', fmt(T.chJump, row.host) + (row.policy === false ? ' (' + T.chNo + ')' : ''));
-            b.append(el('span', row.host, 'erinv-change-host'));
+            b.append(appendHost(el('span', undefined, 'erinv-change-host'), row.host));
             if (row.service) b.append(el('span', row.service, 'erinv-change-service'));
             if (row.policy === false) b.append(el('span', T.chNo, 'erinv-change-no'));
             b.addEventListener('click', () => jump(row.host));
@@ -450,10 +459,11 @@
         const low = text.toLowerCase();
         let i = 0, at;
         while (query && (at = low.indexOf(query, i)) !== -1) {
-            node.append(text.slice(i, at), el('mark', text.slice(at, at + query.length), 'erinv-hit'));
+            appendHost(node, text.slice(i, at));
+            node.append(el('mark', text.slice(at, at + query.length), 'erinv-hit'));
             i = at + query.length;
         }
-        node.append(text.slice(i));
+        appendHost(node, text.slice(i));
     }
 
     /* Hosts not named in the privacy policy as plain text, as a starting point for the policy. */
@@ -667,11 +677,17 @@
             const host = el('td');
             host.dataset.label = T.cols[0];
             const name = el('div', undefined, 'erinv-host');
-            name.append(el('strong', row.host, 'erinv-host-name'));
+            name.append(appendHost(el('strong', undefined, 'erinv-host-name'), row.host));
             if (row.new) name.append(' ', el('span', T.new, 'erinv-badge'));
             host.append(name);
             if (row.service) host.append(el('div', row.service, 'erinv-muted erinv-service'));
-            const first = el('td', row.first);
+            /* Date and time: the time keeps "5:05 pm" together, so the line never breaks before "pm". */
+            const first = el('td');
+            if (row.first_day) {
+                first.append(row.first_day + ' ', el('span', row.first_time, 'erinv-nowrap'));
+            } else {
+                first.textContent = row.first;
+            }
             first.dataset.label = T.cols[2];
             tr.append(host, where(row, maxCount), first, policyBadge(row));
             body.append(tr);

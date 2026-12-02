@@ -2,7 +2,7 @@
 /**
  * Plugin Name: External Request Inventory
  * Description: List the external hosts your site contacts: server-side HTTP requests and resources in your public pages, checked against your privacy policy page. Stores host names, counts, dates, component names and page paths, no full URLs or visitor data.
- * Version: 0.3.0
+ * Version: 0.3.1
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: LW IT Solutions
@@ -17,7 +17,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-define( 'ERINV_VERSION', '0.3.0' );
+define( 'ERINV_VERSION', '0.3.1' );
 require_once __DIR__ . '/includes/class-erinv-store.php';
 
 register_activation_hook( __FILE__, 'erinv_activate' );

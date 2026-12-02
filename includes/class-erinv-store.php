@@ -352,6 +352,9 @@ class ERINV_Store {
 				);
 			}
 			$row['first'] = $first ? self::date( min( $first ) ) : '';
+			// The same moment in two parts, so that the table can keep the time on one line.
+			$row['first_day']  = $first ? wp_date( get_option( 'date_format' ), min( $first ) ) : '';
+			$row['first_time'] = $first ? wp_date( get_option( 'time_format' ), min( $first ) ) : '';
 			$rows[]       = $row;
 		}
 		usort(

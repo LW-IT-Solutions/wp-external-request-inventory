@@ -4,7 +4,7 @@ Tags: privacy, gdpr, external requests, third party, http api
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,11 @@ All three options the plugin uses. Nothing else is stored.
 2. Tools > External Requests: browser scan of the public pages and the server-side request log.
 
 == Changelog ==
+
+= 0.3.1 =
+* Host names break after a dot on narrow screens, never in the middle of a word.
+* The time in "First seen" stays on one line instead of breaking before "pm".
+* The host boxes of "Where data flows" line up; hosts not named in the privacy policy no longer sit 2 px further right.
 
 = 0.3.0 =
 * New diagram "Where data flows": the visitors' browsers and the server on one side, the external hosts on the other, with red lines for hosts the privacy policy does not name. Selecting a host shows its row in the list.
